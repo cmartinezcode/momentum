@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Momentum">
+  <defs>
+    <linearGradient id="g" x1="6" y1="2" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a66ce"/>
+      <stop offset=".55" stop-color="#6b46a8"/>
+      <stop offset="1" stop-color="#553487"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="15" fill="url(#g)"/>
+  <path d="M13 31.5V20.8c0-2.2 2.8-2.8 3.7-.8l4.2 9.7c.5 1.1 2 1.1 2.5 0l4.2-9.7c.9-2 3.7-1.4 3.7.8v10.7" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

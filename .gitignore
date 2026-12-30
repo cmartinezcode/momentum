@@ -1,0 +1,19 @@
+# Dependencies y salidas de build
+node_modules/
+dist/
+.astro/
+
+# Android (Capacitor)
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+
+# QA y temporales
+.qa-*.mjs
+*.log
+.DS_Store

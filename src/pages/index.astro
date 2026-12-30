@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+import '../styles/shell.css';
+import '../styles/taskitem.css';
+import '../styles/today.css';
+import '../styles/tasks.css';
+import '../styles/habits.css';
+import '../styles/goals.css';
+import '../styles/calendar.css';
+import '../styles/stats.css';
+import '../styles/inbox-settings.css';
+import '../styles/responsive.css';
+import App from '../islands/App';
+
+const title = 'Momentum — Menos pendientes en tu cabeza. Más objetivos cumplidos.';
+const description =
+  'Momentum es una app de productividad personal que conecta tus metas con tus tareas diarias. Organiza tu día, crea hábitos y avanza sin presión.';
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f8f5fc" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="application-name" content="Momentum" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Momentum" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/favicon.svg" color="#69449e" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/manrope-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var raw = localStorage.getItem('momentum:v1');
+          var theme = 'system';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.settings && parsed.settings.theme) theme = parsed.settings.theme;
+          }
+          var dark =
+            theme === 'dark' ||
+            (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="boot-screen" class="boot-screen" aria-hidden="true">
+      <div class="boot-card">
+        <svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="boot-lg" x1="6" y1="2" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#8460c9"></stop>
+              <stop offset="0.55" stop-color="#6b46a8"></stop>
+              <stop offset="1" stop-color="#553487"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="15" fill="url(#boot-lg)"></rect>
+          <path
+            d="M13 31.5V20.8c0-2.2 2.8-2.8 3.7-.8l4.2 9.7c.5 1.1 2 1.1 2.5 0l4.2-9.7c.9-2 3.7-1.4 3.7.8v10.7"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="3.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        <p class="boot-title">Momentum</p>
+        <p class="boot-sub">Preparando tu día…</p>
+      </div>
+    </div>
+    <App client:only="react" />
+    <noscript>
+      <div class="noscript-card">
+        <h1>Momentum necesita JavaScript</h1>
+        <p>
+          Activa JavaScript en tu navegador para organizar tus tareas, hábitos y metas con Momentum.
+        </p>
+      </div>
+    </noscript>
+    <script src="../scripts/pwa.ts"></script>
+  </body>
+</html>
