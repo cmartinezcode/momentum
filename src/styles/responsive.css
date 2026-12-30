@@ -1561,6 +1561,18 @@
     gap: 8px;
   }
 
+  .apk-card {
+    padding: 12px;
+    border-radius: 16px;
+    gap: 10px;
+  }
+
+  .apk-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+  }
+
   .settings-about {
     padding: 18px 16px;
   }

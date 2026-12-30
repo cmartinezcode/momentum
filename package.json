@@ -9,8 +9,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "android:sync": "npm run build && cap sync android",
-    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug --no-daemon && cp app/build/outputs/apk/debug/app-debug.apk ../release/momentum-android.apk"
+    "android:sync": "npm run build && cap sync android && node -e \"require('fs').rmSync('android/app/src/main/assets/public/downloads',{recursive:true,force:true})\"",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug --no-daemon && cp app/build/outputs/apk/debug/app-debug.apk ../release/momentum-android.apk && node -e \"require('fs').copyFileSync('../release/momentum-android.apk','../public/downloads/momentum-android.apk')\" && cd .. && npm run build"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",

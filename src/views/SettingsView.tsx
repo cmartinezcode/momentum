@@ -23,6 +23,7 @@ import {
 import { formatShortDate } from '../lib/date';
 import {
   checkNotificationPermission,
+  isNativeApp,
   notificationPermission,
   notificationsSupported,
   requestNotificationPermission,
@@ -62,6 +63,7 @@ export default function SettingsView() {
   const [installed, setInstalled] = useState(() => isStandalone());
   const [requesting, setRequesting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const nativeApp = isNativeApp();
 
   useEffect(() => {
     setName(state.settings.name);
@@ -438,34 +440,69 @@ export default function SettingsView() {
             </div>
           </section>
 
-          <section className="panel settings-panel" aria-labelledby="settings-install-title">
+          <section className="panel settings-panel settings-install-panel" aria-labelledby="settings-install-title">
             <header className="section-head">
               <div>
                 <p className="section-eyebrow">Siempre a mano</p>
                 <h2 id="settings-install-title" className="section-title">
-                  <Smartphone size={18} aria-hidden="true" /> Instalar Momentum
+                  <Smartphone size={18} aria-hidden="true" /> Lleva Momentum contigo
                 </h2>
               </div>
+              <span className="apk-version">v1.0</span>
             </header>
-            <p className="settings-copy">
-              {installed
-                ? 'Ya estás usando Momentum como aplicación instalada. Funciona sin conexión y se abre como una app nativa.'
-                : 'Instala Momentum como aplicación en tu móvil u ordenador para abrirla con un toque y trabajar sin conexión. También está disponible como APK para Android.'}
-            </p>
-            <div className="settings-install-row">
-              {installed ? (
-                <span className="install-badge">
-                  <Check size={15} aria-hidden="true" /> Instalada y lista sin conexión
+
+            <div className="apk-card">
+              <span className="apk-card-icon" aria-hidden="true">
+                <Smartphone size={22} />
+              </span>
+              <div className="apk-card-copy">
+                <strong>Momentum para Android</strong>
+                <span>APK · v1.0 · Android 6.0 o superior · 6,3 MB</span>
+              </div>
+              {nativeApp ? (
+                <span className="install-badge apk-native-badge">
+                  <Check size={15} aria-hidden="true" /> Ya estás en la app
                 </span>
-              ) : installEvent ? (
-                <button type="button" className="btn btn-primary" onClick={installApp}>
-                  <Download size={16} aria-hidden="true" /> Instalar aplicación
-                </button>
               ) : (
-                <span className="install-hint">
-                  <HardDrive size={15} aria-hidden="true" /> Usa el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»).
-                </span>
+                <a
+                  className="btn btn-primary apk-download-btn"
+                  href="/downloads/momentum-android.apk"
+                  download="momentum-android.apk"
+                  onClick={() => ui.toast('Descargando Momentum para Android…', { tone: 'success' })}
+                >
+                  <Download size={16} aria-hidden="true" /> Descargar APK
+                </a>
               )}
+            </div>
+            <p className="settings-small apk-card-note">
+              {nativeApp
+                ? 'Esta es la app nativa: los recordatorios se programan en tu dispositivo y funciona sin conexión.'
+                : 'Si tu móvil lo pide, permite instalar apps desde esta fuente. También puedes instalarla como app web (PWA) sin descargar nada.'}
+            </p>
+
+            <div className="apk-divider" aria-hidden="true" />
+
+            <div className="settings-install-block">
+              <p className="settings-copy settings-copy-tight">
+                {installed
+                  ? 'Ya estás usando Momentum como aplicación instalada. Funciona sin conexión y se abre como una app nativa.'
+                  : 'O instálala como aplicación web en tu móvil u ordenador para abrirla con un toque y trabajar sin conexión.'}
+              </p>
+              <div className="settings-install-row">
+                {installed ? (
+                  <span className="install-badge">
+                    <Check size={15} aria-hidden="true" /> Instalada y lista sin conexión
+                  </span>
+                ) : installEvent ? (
+                  <button type="button" className="btn btn-soft" onClick={installApp}>
+                    <Download size={16} aria-hidden="true" /> Instalar aplicación web
+                  </button>
+                ) : (
+                  <span className="install-hint">
+                    <HardDrive size={15} aria-hidden="true" /> Usa el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»).
+                  </span>
+                )}
+              </div>
             </div>
           </section>
 

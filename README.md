@@ -79,6 +79,7 @@ La app tiene **10 pantallas** navegables por rutas hash (`#/…`), con sidebar f
 - Nombre personalizado para el saludo.
 - Tema **Claro / Oscuro / Sistema** (sin destello al cargar; paleta oscura ciruela/lavanda/salvia).
 - Permiso de **notificaciones** y explicación del estado actual.
+- **Descarga del APK de Android** desde la tarjeta «Lleva Momentum contigo» (botón «Descargar APK», disponible en la web/PWA; en la app nativa muestra el estado de la app instalada), con versión, requisitos y tamaño.
 - Instalación como PWA (cuando el navegador lo permite).
 - **Exportar/Importar copia** de seguridad en JSON con validación y migración de datos.
 - Restaurar datos de demostración y borrar todos los datos del dispositivo.
@@ -149,6 +150,7 @@ momentum/
 ├── capacitor.config.ts       # Configuración Capacitor (appId com.momentum.app)
 ├── package.json
 ├── public/
+│   ├── downloads/            # APK descargable desde Ajustes (/downloads/momentum-android.apk)
 │   ├── fonts/                # Manrope variable (woff2 local)
 │   ├── icons/                # Iconos PWA, maskable, badges y splash
 │   └── sw-notifications.js   # Manejo de clic en notificaciones del SW
@@ -252,9 +254,10 @@ Android nativo:
 ### APK entregado
 
 - Ruta: **`release/momentum-android.apk`** (6,3 MB).
+- Descarga desde la app web: **`/downloads/momentum-android.apk`** (copia idéntica en `public/downloads/`, enlazada desde **Ajustes → Descargar APK**). El APK de Android no incluye esa copia dentro de sus assets para no duplicar su tamaño.
 - Paquete: `com.momentum.app` · versión `1.0` (versionCode 1) · `Momentum`.
 - Firma: **debug** (certificado Android Debug) — válido para instalar y probar; para publicar en Google Play hay que generar un keystore de release y firmar con `./gradlew assembleRelease` / `bundleRelease`.
-- SHA-256: `9c646ddd71732c83580cd2e57179f1049519bc0018266ebdf347df91e3541a5d`.
+- SHA-256: `72f656aef9a452741cc9e05a14f5bf61a005652e82e100972be45e2ce8de1121`.
 
 Comprobaciones realizadas:
 
@@ -272,8 +275,8 @@ export ANDROID_HOME=/ruta/al/Android/Sdk
 export ANDROID_SDK_ROOT="$ANDROID_HOME"
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
 
-npm run android:sync   # npm run build && cap sync android
-npm run android:apk    # sync + ./gradlew assembleDebug + copia a release/momentum-android.apk
+npm run android:sync   # build + cap sync + quita la copia descargable de los assets Android
+npm run android:apk    # sync + assembleDebug + copia a release/, public/downloads/ y rebuild web
 ```
 
 En este entorno las rutas usadas fueron:
@@ -300,6 +303,7 @@ cd android
 - **Interacción (Playwright/Brave)**: 34/34 comprobaciones superadas, cubriendo creación de tarea desde FAB móvil y persistencia tras recargar, menú de tarea/posponer, paleta de comandos (`/`, `Esc`, navegación con Enter), Kanban móvil/escritorio y cambio de estado, vistas Día/Semana del calendario, hitos de meta, marcar hábito, captura en bandeja, navegación desde «Más», cambio a modo oscuro, atajos de escritorio (`N`, `/`), edición de tarea, checkbox, formulario de meta y flujo en tablet.
 - **Responsive**: sin desbordamiento horizontal ni errores de consola en 1440/768/390 (y 360/320) en todas las rutas; solo el desplazamiento horizontal intencional de chips de filtro.
 - **Visual**: capturas revisadas en escritorio, tablet, móvil y modo oscuro (ver `docs/capturas/`).
+- **Descarga APK**: botón de Ajustes verificado en escritorio (1440 px) y móvil (390 px), en tema claro y oscuro, sin desbordamiento ni errores de consola; el enlace `/downloads/momentum-android.apk` responde 200 y entrega `momentum-android.apk` (6,3 MB, SHA-256 `72f656ae…`).
 
 ---
 
